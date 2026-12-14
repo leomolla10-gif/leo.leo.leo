@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ca" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leo Molla Galiana | Estudiant de SMX</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter y Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos tecnológicos y sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti para el botón interactivo -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#090d16',
+                        card: '#111827',
+                        accent: '#3b82f6',
+                        neon: '#10b981',
+                        purple: '#8b5cf6'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark text-slate-200 font-sans antialiased selection:bg-accent selection:text-white overflow-x-hidden">
+
+    <!-- Fondo decorativo con gradientes sutiles -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-[10%] right-[-5%] w-[30rem] h-[30rem] bg-purple-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-[40%] left-[60%] w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Barra de navegación -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-dark/80 border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Nombre -->
+                <a href="#inici" class="flex items-center gap-2 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                        LM
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-white">
+                        Leo<span class="text-blue-400">.smx</span>
+                    </span>
+                </a>
+
+                <!-- Enlaces de escritorio -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#presentacio" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">01. Presentació</a>
+                    <a href="#per-que" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">02. Per què ací?</a>
+                    <a href="#experiencia" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">03. Experiència</a>
+                    <a href="#positives" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">04. Coses positives</a>
+                </nav>
+
+                <!-- Botón de acción rápida y menú móvil -->
+                <div class="flex items-center gap-2">
+                    <button onclick="saludarLeo()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all shadow-lg shadow-blue-600/25 active:scale-95">
+                        <i class="fa-solid fa-hand-peace"></i>
+                        <span>Saluda a Leo!</span>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Obrir menú" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card/95 backdrop-blur-lg border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#presentacio" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">01. Presentació</a>
+            <a href="#per-que" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">02. Per què estic ací?</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">03. La meua experiència</a>
+            <a href="#positives" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800">04. Coses positives</a>
+            <div class="pt-2">
+                <button onclick="saludarLeo()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 text-white font-medium shadow-md">
+                    <i class="fa-solid fa-hand-peace"></i>
+                    <span>Saluda a Leo!</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="inici" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+
+        <!-- SECCIÓN HERO / PRESENTACIÓ (QUI SOC?) -->
+        <section id="presentacio" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Tarjeta Principal Hero -->
+                <div class="lg:col-span-8 bg-card/80 backdrop-blur-sm border border-slate-800 rounded-3xl p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-blue-500/40 transition-colors">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
+                        <i class="fa-solid fa-microchip text-9xl text-blue-400"></i>
+                    </div>
+
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            Prova 1era • Portafoli Personal
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-tight mb-4">
+                            Hola! Soc <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-emerald-400">Leo Molla Galiana</span>
+                        </h1>
+
+                        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
+                            Em dic <strong class="text-white">Leo</strong> i tinc <strong class="text-white">16 anys</strong>. Actualment estudie el grau mitjà de <strong class="text-blue-400">SMX</strong> en l'<strong class="text-white">IES Estació</strong>. M'agrada passar temps amb els meus amics i aprendre coses noves cada dia.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+                        <a href="#per-que" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-dark font-semibold text-sm hover:bg-slate-200 transition-all shadow-lg active:scale-95">
+                            <span>Descobreix la meua història</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button onclick="saludarLeo()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-white font-medium text-sm border border-slate-700 transition-all active:scale-95">
+                            <span>Enviar una salutació</span>
+                            <span>👋</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna derecha Bento: Datos Rápidos de Leo -->
+                <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
+                    <!-- Tarjeta Edad y Centro -->
+                    <div class="bg-gradient-to-br from-blue-600/20 to-purple-600/10 border border-blue-500/20 rounded-3xl p-6 flex flex-col justify-between hover:border-blue-400/50 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="p-2.5 rounded-2xl bg-blue-500/20 text-blue-400">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </span>
+                            <span class="text-xs font-mono text-slate-400 bg-dark/50 px-2.5 py-1 rounded-lg">CURS ACTUAL</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-slate-400">Centre i Estudis</p>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Grau Mitjà SMX</h2>
+                            <p class="text-sm text-blue-300 font-medium mt-1"><i class="fa-solid fa-location-dot mr-1.5"></i>IES Estació</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Perfil Rápido -->
+                    <div class="bg-card/80 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between hover:border-emerald-500/40 transition-all">
+                        <div class="flex items-center justify-between">
+                            <span class="p-2.5 rounded-2xl bg-emerald-500/15 text-emerald-400">
+                                <i class="fa-solid fa-user-astronaut text-xl"></i>
+                            </span>
+                            <span class="text-2xl font-display font-bold text-white">16 <span class="text-sm font-normal text-slate-400">anys</span></span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-slate-400 mb-2">Interessos principals</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-medium text-slate-200 border border-slate-700">👥 Amics</span>
+                                <span class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-medium text-slate-200 border border-slate-700">💻 Informàtica</span>
+                                <span class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-medium text-slate-200 border border-slate-700">🚀 Aprendre</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ÍNDICE VISUAL RÁPIDO (BENTO NAV) -->
+        <section aria-label="Índex de continguts" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <a href="#presentacio" class="p-4 rounded-2xl bg-card/60 border border-slate-800/80 hover:border-blue-500/50 hover:bg-card transition-all group">
+                <span class="font-mono text-xs text-blue-400 block mb-1">01</span>
+                <span class="font-display font-bold text-white group-hover:text-blue-300 transition-colors">Qui soc?</span>
+            </a>
+            <a href="#per-que" class="p-4 rounded-2xl bg-card/60 border border-slate-800/80 hover:border-purple-500/50 hover:bg-card transition-all group">
+                <span class="font-mono text-xs text-purple-400 block mb-1">02</span>
+                <span class="font-display font-bold text-white group-hover:text-purple-300 transition-colors">Per què estic ací?</span>
+            </a>
+            <a href="#experiencia" class="p-4 rounded-2xl bg-card/60 border border-slate-800/80 hover:border-amber-500/50 hover:bg-card transition-all group">
+                <span class="font-mono text-xs text-amber-400 block mb-1">03</span>
+                <span class="font-display font-bold text-white group-hover:text-amber-300 transition-colors">La meua experiència</span>
+            </a>
+            <a href="#positives" class="p-4 rounded-2xl bg-card/60 border border-slate-800/80 hover:border-emerald-500/50 hover:bg-card transition-all group">
+                <span class="font-mono text-xs text-emerald-400 block mb-1">04</span>
+                <span class="font-display font-bold text-white group-hover:text-emerald-300 transition-colors">Coses positives</span>
+            </a>
+        </section>
+
+        <!-- SECCIÓN 2: PER QUÈ ESTIC ACÍ? -->
+        <section id="per-que" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-purple-400 font-mono text-sm font-semibold tracking-wider uppercase">02 • L'inici del camí</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Per què estic ací?</h2>
+                </div>
+                <p class="text-slate-400 text-sm sm:text-base max-w-md">
+                    De vegades les millors decisions arriben per sorpresa quan els plans inicials canvien.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Card 1 -->
+                <div class="bg-card/80 border border-slate-800 rounded-3xl p-6 hover:-translate-y-1 hover:border-purple-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center font-display font-bold text-xl mb-5">
+                        3a
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Tercera opció</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        <strong class="text-slate-200">SMX era la meua tercera opció</strong> a l'hora de triar què estudiar este curs.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-card/80 border border-slate-800 rounded-3xl p-6 hover:-translate-y-1 hover:border-purple-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Plans diferents</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Al principi <strong class="text-slate-200">no tenia pensat vindre ací</strong>; la meua idea inicial anava per un altre camí.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-card/80 border border-slate-800 rounded-3xl p-6 hover:-translate-y-1 hover:border-purple-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Notes de tall altes</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Vaig entrar perquè <strong class="text-slate-200">les notes mitjanes de les altres opcions eren molt altes</strong>.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-card/80 border border-slate-800 rounded-3xl p-6 hover:-translate-y-1 hover:border-purple-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Dubtes inicials</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Començava amb incertesa perquè <strong class="text-slate-200">no sabia si este cicle m'acabaria agradant</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: LA MEUA EXPERIÈNCIA (LÍNEA DE TIEMPO INTERACTIVA) -->
+        <section id="experiencia" class="scroll-mt-24">
+            <div class="bg-gradient-to-b from-card to-dark border border-slate-800 rounded-3xl p-6 sm:p-10">
+                <div class="max-w-3xl mb-10">
+                    <span class="text-blue-400 font-mono text-sm font-semibold tracking-wider uppercase">03 • Evolució</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">La meua experiència</h2>
+                    <p class="text-slate-400 mt-2">
+                        Com ha canviat la meua perspectiva des del primer dia de classe fins ara. Fes clic en cada etapa per explorar-la.
+                    </p>
+                </div>
+
+                <!-- Timeline interactiva -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="timeline-container">
+                    <!-- Paso 1 -->
+                    <div onclick="selectStep(0)" class="timeline-card cursor-pointer rounded-2xl p-5 border-2 border-blue-500 bg-blue-500/10 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-500 text-white">ETAPA 01</span>
+                            <i class="fa-solid fa-cloud text-blue-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg mb-2">El començament</h3>
+                        <p class="text-sm text-slate-300">
+                            Al principi <strong class="text-white">no estava molt convençut</strong> d'estudiar ací.
+                        </p>
+                    </div>
+
+                    <!-- Paso 2 -->
+                    <div onclick="selectStep(1)" class="timeline-card cursor-pointer rounded-2xl p-5 border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">ETAPA 02</span>
+                            <i class="fa-solid fa-seedling text-emerald-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg mb-2">Nou interés</h3>
+                        <p class="text-sm text-slate-300">
+                            Amb el pas del temps <strong class="text-white">he anat agafant més interés</strong> per les assignatures.
+                        </p>
+                    </div>
+
+                    <!-- Paso 3 -->
+                    <div onclick="selectStep(2)" class="timeline-card cursor-pointer rounded-2xl p-5 border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">ETAPA 03</span>
+                            <i class="fa-solid fa-laptop-code text-purple-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg mb-2">Gran descobriment</h3>
+                        <p class="text-sm text-slate-300">
+                            He descobert que <strong class="text-white">la informàtica m'agrada més</strong> del que pensava.
+                        </p>
+                    </div>
+
+                    <!-- Paso 4 -->
+                    <div onclick="selectStep(3)" class="timeline-card cursor-pointer rounded-2xl p-5 border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition-all">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">ETAPA 04</span>
+                            <i class="fa-solid fa-face-smile-beam text-amber-400"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-white text-lg mb-2">Com a casa</h3>
+                        <p class="text-sm text-slate-300">
+                            Cada vegada <strong class="text-white">em trobe més còmode en classe</strong> i amb el grup.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Barra de progreso visual vinculada a la timeline -->
+                <div class="mt-8 pt-6 border-t border-slate-800/80">
+                    <div class="flex justify-between text-xs font-mono text-slate-400 mb-2">
+                        <span>Nivell de motivació amb SMX</span>
+                        <span id="motivation-label" class="text-blue-400 font-bold">25% - Dubtes inicials</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="motivation-bar" class="h-full bg-gradient-to-r from-blue-500 via-purple-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 25%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: COSES POSITIVES (BENTO GRID) -->
+        <section id="positives" class="scroll-mt-24">
+            <div class="mb-8">
+                <span class="text-emerald-400 font-mono text-sm font-semibold tracking-wider uppercase">04 • El millor del curs</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Coses positives</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Positivo 1 -->
+                <div class="group bg-card/80 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-6 sm:p-8 flex items-start gap-5 transition-all">
+                    <div class="shrink-0 w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-group"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Nous amics</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            He conegut <strong class="text-emerald-300">nous amics amb els quals m'ho passe molt bé</strong> dins i fora de l'institut.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Positivo 2 -->
+                <div class="group bg-card/80 border border-slate-800 hover:border-blue-500/50 rounded-3xl p-6 sm:p-8 flex items-start gap-5 transition-all">
+                    <div class="shrink-0 w-14 h-14 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-laughs"></i>
+                        <i class="fa-solid fa-face-laugh-squint"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Bon ambient a l'aula</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-blue-300">Les classes són més divertides gràcies als companys</strong>, cosa que fa que el dia passe volant.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Positivo 3 -->
+                <div class="group bg-card/80 border border-slate-800 hover:border-purple-500/50 rounded-3xl p-6 sm:p-8 flex items-start gap-5 transition-all">
+                    <div class="shrink-0 w-14 h-14 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Aprenentatge constant</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-purple-300">Estic aprenent coses noves sobre informàtica</strong>, xarxes i sistemes que em resulten molt útils.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Positivo 4 -->
+                <div class="group bg-card/80 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-6 sm:p-8 flex items-start gap-5 transition-all">
+                    <div class="shrink-0 w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Una passió inesperada</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-amber-300">He descobert una cosa que mai m'hauria imaginat que m'agradaria</strong> tant.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: CONCLUSIÓ / AGRAÏMENT -->
+        <section class="pt-4">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-blue-600 via-purple-600 to-emerald-600 p-[1px]">
+                <div class="bg-dark/95 backdrop-blur-xl rounded-3xl p-8 sm:p-12 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-white text-xs font-mono mb-4">
+                        05 • CONCLUSIÓ
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-4">
+                        Moltes gràcies per la vostra atenció!
+                    </h2>
+                    <p class="text-slate-300 max-w-xl mx-auto mb-8 text-base sm:text-lg">
+                        Aquesta ha sigut la meua presentació <strong class="text-white">"Prova 1era"</strong> sobre la meua arribada i experiència al Grau Mitjà de SMX en l'IES Estació.
+                    </p>
+                    <button onclick="saludarLeo()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-blue-500 to-emerald-500 hover:from-blue-400 hover:to-emerald-400 text-white font-display font-bold text-lg shadow-xl shadow-blue-500/20 transition-all hover:scale-105 active:scale-95">
+                        <i class="fa-solid fa-hands-clapping"></i>
+                        <span>Aplaudir presentació</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-dark/60 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-white">Leo Molla Galiana</span>
+                <span>•</span>
+                <span>SMX - IES Estació</span>
+            </div>
+            <p>Projecte: <span class="text-slate-300 font-medium">Prova 1era</span></p>
+        </div>
+    </footer>
+
+    <!-- Notificación Toast Interactiva (Sustituye a alert()) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-card border border-blue-500/40 text-white px-5 py-4 rounded-2xl shadow-2xl flex items-center gap-3.5 max-w-sm">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl shrink-0">
+                👋
+            </div>
+            <div>
+                <h4 class="font-display font-bold text-sm text-white">Salutació enviada!</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Moltes gràcies per visitar la web de Leo Molla!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Interactividad de la línea de tiempo (La meua experiència)
+        const stepsData = [
+            { width: '25%', label: '25% - Dubtes inicials (3a opció)' },
+            { width: '50%', label: '50% - Agafant més interés' },
+            { width: '80%', label: '80% - Descobrint que m\'agrada la informàtica' },
+            { width: '100%', label: '100% - Còmode en classe i amb nous amics!' }
+        ];
+
+        function selectStep(index) {
+            const cards = document.querySelectorAll('.timeline-card');
+            const bar = document.getElementById('motivation-bar');
+            const label = document.getElementById('motivation-label');
+
+            cards.forEach((card, i) => {
+                const badge = card.querySelector('span');
+                if (i === index) {
+                    card.className = 'timeline-card cursor-pointer rounded-2xl p-5 border-2 border-blue-500 bg-blue-500/10 transition-all scale-[1.02]';
+                    badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-blue-500 text-white';
+                } else {
+                    card.className = 'timeline-card cursor-pointer rounded-2xl p-5 border border-slate-800 bg-slate-900/60 hover:border-slate-700 transition-all';
+                    badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300';
+                }
+            });
+
+            bar.style.width = stepsData[index].width;
+            label.textContent = stepsData[index].label;
+        }
+
+        // Función de saludo con confeti y notificación toast
+        let toastTimeout;
+        const mensajes = [
+            "Moltes gràcies per visitar la web de Leo Molla! 🚀",
+            "Salutacions des de 1r de SMX a l'IES Estació! 💻",
+            "Gràcies pel teu suport a la Prova 1era! 🙌"
+        ];
+
+        function saludarLeo() {
+            // Lanzar confeti si la librería está cargada
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 70,
+                    spread: 65,
+                    origin: { y: 0.7 },
+                    colors: ['#3b82f6', '#8b5cf6', '#10b981']
+                });
+            }
+
+            // Mostrar mensaje Toast personalizado
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            const randomMsg = mensajes[Math.floor(Math.random() * mensajes.length)];
+            
+            toastMsg.textContent = randomMsg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
